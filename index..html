@@ -1,0 +1,1905 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="vang-kim">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ANH HÙNG TRẢM — Vũ Trụ Trò Chơi Indie (Gradient &amp; Gói Vuông)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    /* =========================================================================
+       BỘ BIẾN MÀU GRADIENT (7 BỘ MÀU CHUYỂN MƯỢT MÀ)
+       Mỗi bộ màu tự động điều chỉnh nền gradient, bề mặt thẻ, viền, ánh sáng và độ tương phản.
+       ========================================================================= */
+    :root {
+      --bg-grad: linear-gradient(135deg, #240905 0%, #5c2408 42%, #2c0d04 78%, #120503 100%);
+      --bg-overlay: radial-gradient(circle at 75% 15%, rgba(255, 214, 92, 0.16), transparent 52%),
+                    radial-gradient(circle at 18% 85%, rgba(214, 122, 20, 0.14), transparent 55%);
+      --surface: rgba(34, 14, 5, 0.84);
+      --surface-elev: rgba(54, 22, 8, 0.92);
+      --surface-glass: rgba(255, 255, 255, 0.05);
+      --text: #fff5d6;
+      --text-muted: #e2c282;
+      --accent: #f3c63f;
+      --accent-strong: #ffe68c;
+      --accent-contrast: #241000;
+      --accent-glow: rgba(243, 198, 63, 0.28);
+      --border: rgba(243, 198, 63, 0.34);
+      --border-strong: rgba(255, 230, 140, 0.78);
+      --danger: #ff5c6c;
+      --success: #3be38d;
+      --frame-max-w: 1180px;
+      --frame-scale: 1;
+    }
+
+    html[data-theme="do-huyet"] {
+      --bg-grad: linear-gradient(135deg, #220308 0%, #6e0d1d 42%, #3a0611 78%, #120105 100%);
+      --bg-overlay: radial-gradient(circle at 80% 18%, rgba(255, 78, 106, 0.2), transparent 52%),
+                    radial-gradient(circle at 15% 85%, rgba(185, 22, 52, 0.18), transparent 55%);
+      --surface: rgba(42, 6, 13, 0.85);
+      --surface-elev: rgba(66, 10, 20, 0.93);
+      --text: #ffe6eb;
+      --text-muted: #f0a8b5;
+      --accent: #ff4760;
+      --accent-strong: #ff8a9b;
+      --accent-contrast: #260208;
+      --accent-glow: rgba(255, 71, 96, 0.3);
+      --border: rgba(255, 92, 118, 0.36);
+      --border-strong: rgba(255, 148, 165, 0.82);
+    }
+
+    html[data-theme="xanh-ngoc-la"] {
+      --bg-grad: linear-gradient(135deg, #041f18 0%, #0b5942 44%, #07382b 80%, #02120e 100%);
+      --bg-overlay: radial-gradient(circle at 78% 16%, rgba(56, 232, 162, 0.18), transparent 52%),
+                    radial-gradient(circle at 18% 85%, rgba(22, 163, 112, 0.16), transparent 55%);
+      --surface: rgba(7, 36, 28, 0.85);
+      --surface-elev: rgba(11, 56, 44, 0.93);
+      --text: #e2fff3;
+      --text-muted: #9ee8c9;
+      --accent: #32df96;
+      --accent-strong: #8effcf;
+      --accent-contrast: #032116;
+      --accent-glow: rgba(50, 223, 150, 0.28);
+      --border: rgba(50, 223, 150, 0.34);
+      --border-strong: rgba(142, 255, 207, 0.8);
+    }
+
+    html[data-theme="cam-ruc"] {
+      --bg-grad: linear-gradient(135deg, #240c02 0%, #7a2d06 44%, #451603 80%, #140601 100%);
+      --bg-overlay: radial-gradient(circle at 76% 16%, rgba(255, 145, 54, 0.22), transparent 52%),
+                    radial-gradient(circle at 20% 85%, rgba(224, 84, 12, 0.18), transparent 55%);
+      --surface: rgba(42, 16, 4, 0.85);
+      --surface-elev: rgba(66, 25, 6, 0.93);
+      --text: #fff0e3;
+      --text-muted: #f2be91;
+      --accent: #ff8524;
+      --accent-strong: #ffbc7d;
+      --accent-contrast: #260d00;
+      --accent-glow: rgba(255, 133, 36, 0.3);
+      --border: rgba(255, 145, 54, 0.36);
+      --border-strong: rgba(255, 188, 125, 0.82);
+    }
+
+    html[data-theme="hong-tim"] {
+      --bg-grad: linear-gradient(135deg, #1d0626 0%, #5c165c 44%, #330b3d 80%, #100217 100%);
+      --bg-overlay: radial-gradient(circle at 78% 16%, rgba(255, 107, 193, 0.2), transparent 52%),
+                    radial-gradient(circle at 18% 85%, rgba(156, 54, 196, 0.18), transparent 55%);
+      --surface: rgba(36, 9, 46, 0.85);
+      --surface-elev: rgba(58, 14, 74, 0.93);
+      --text: #ffe8f7;
+      --text-muted: #f0aedb;
+      --accent: #ff69be;
+      --accent-strong: #ffaddd;
+      --accent-contrast: #260319;
+      --accent-glow: rgba(255, 105, 190, 0.3);
+      --border: rgba(255, 122, 200, 0.36);
+      --border-strong: rgba(255, 173, 221, 0.82);
+    }
+
+    html[data-theme="trang-bac"] {
+      --bg-grad: linear-gradient(135deg, #eef2f7 0%, #d7e0ec 45%, #e8eef6 80%, #cfd9e6 100%);
+      --bg-overlay: radial-gradient(circle at 78% 15%, rgba(255, 255, 255, 0.85), transparent 55%),
+                    radial-gradient(circle at 18% 85%, rgba(148, 168, 196, 0.24), transparent 55%);
+      --surface: rgba(255, 255, 255, 0.84);
+      --surface-elev: rgba(244, 247, 252, 0.95);
+      --surface-glass: rgba(15, 23, 42, 0.04);
+      --text: #131c2e;
+      --text-muted: #475569;
+      --accent: #1e40af;
+      --accent-strong: #0f172a;
+      --accent-contrast: #ffffff;
+      --accent-glow: rgba(30, 64, 175, 0.18);
+      --border: rgba(30, 41, 59, 0.18);
+      --border-strong: rgba(30, 64, 175, 0.55);
+      --danger: #dc2626;
+      --success: #059669;
+    }
+
+    html[data-theme="xam-than"] {
+      --bg-grad: linear-gradient(135deg, #101318 0%, #262d38 45%, #171b22 80%, #090b0e 100%);
+      --bg-overlay: radial-gradient(circle at 78% 15%, rgba(186, 200, 220, 0.14), transparent 52%),
+                    radial-gradient(circle at 18% 85%, rgba(100, 116, 139, 0.14), transparent 55%);
+      --surface: rgba(24, 28, 36, 0.86);
+      --surface-elev: rgba(38, 44, 56, 0.94);
+      --text: #f1f5f9;
+      --text-muted: #b0bccb;
+      --accent: #cbd5e1;
+      --accent-strong: #ffffff;
+      --accent-contrast: #0f172a;
+      --accent-glow: rgba(203, 213, 225, 0.24);
+      --border: rgba(203, 213, 225, 0.26);
+      --border-strong: rgba(255, 255, 255, 0.72);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      font-family: "Inter", "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--text);
+      background-color: #0b0706;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image: var(--bg-overlay), var(--bg-grad);
+      background-attachment: fixed;
+      transition: background 0.35s ease, color 0.25s ease;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* =========================================================================
+       KHUNG CHỨA CHÍNH & TÙY CHỈNH CHIỀU NGANG 16:9
+       ========================================================================= */
+    .portal-outer {
+      width: 100%;
+      min-height: 100dvh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 16px 12px 48px;
+      transition: padding 0.25s ease;
+    }
+
+    .portal-shell {
+      width: 100%;
+      max-width: var(--frame-max-w);
+      transform: scale(var(--frame-scale));
+      transform-origin: top center;
+      transition: max-width 0.25s ease, transform 0.2s ease, border-radius 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    /* Khi bật chế độ Khung Chuẩn 16:9 canh giữa trên màn hình ngang */
+    .portal-shell.mode-16-9-boxed {
+      width: min(100%, calc(82dvh * 16 / 9), var(--frame-max-w));
+      aspect-ratio: 16 / 9;
+      max-height: 84dvh;
+      overflow-y: auto;
+      border-radius: 24px;
+      border: 1.5px solid var(--border-strong);
+      background-color: var(--surface-glass);
+      backdrop-filter: blur(12px);
+      padding: 18px;
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.55), 0 0 32px var(--accent-glow);
+    }
+
+    /* Khi bật chế độ Tràn Khung 16:9 (giữ tỷ lệ ngang 16:9 rộng rãi) */
+    .portal-shell.mode-16-9-wide {
+      width: min(100%, var(--frame-max-w));
+      aspect-ratio: 16 / 9;
+      max-height: 88dvh;
+      overflow-y: auto;
+      border-radius: 22px;
+      border: 1.5px solid var(--border);
+      background-color: var(--surface-glass);
+      backdrop-filter: blur(10px);
+      padding: 18px;
+      box-shadow: 0 18px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Trên màn hình điện thoại hẹp, tránh ép aspect-ratio làm tràn hoặc kẹp chữ */
+    @media (max-width: 680px) {
+      .portal-shell.mode-16-9-boxed,
+      .portal-shell.mode-16-9-wide {
+        width: 100%;
+        aspect-ratio: auto;
+        max-height: none;
+        overflow-y: visible;
+        padding: 10px;
+        border-radius: 18px;
+      }
+      .portal-shell {
+        transform: none !important;
+      }
+    }
+
+    /* Bề mặt thẻ & nút theo biến màu */
+    .g-card {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 20px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.32);
+      transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.18s ease, box-shadow 0.22s ease;
+    }
+
+    .g-card-elev {
+      background-color: var(--surface-elev);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      transition: background-color 0.25s ease, border-color 0.25s ease;
+    }
+
+    .g-accent-text {
+      color: var(--accent-strong);
+    }
+
+    .g-accent {
+      color: var(--accent);
+    }
+
+    .g-muted {
+      color: var(--text-muted);
+    }
+
+    .g-badge {
+      background-color: var(--surface-glass);
+      color: var(--accent-strong);
+      border: 1px solid var(--border);
+    }
+
+    .btn-accent {
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+      color: var(--accent-contrast);
+      border: 1.5px solid var(--border-strong);
+      box-shadow: 0 6px 18px var(--accent-glow);
+      transition: transform 0.14s ease, filter 0.16s ease, box-shadow 0.18s ease;
+    }
+
+    .btn-accent:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 8px 24px var(--accent-glow);
+    }
+
+    .btn-accent:active {
+      transform: scale(0.97);
+    }
+
+    .btn-soft {
+      background-color: var(--surface-elev);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      transition: transform 0.14s ease, border-color 0.16s ease, background-color 0.2s ease;
+    }
+
+    .btn-soft:hover {
+      border-color: var(--border-strong);
+    }
+
+    .btn-soft:active {
+      transform: scale(0.97);
+    }
+
+    .btn-soft.is-active {
+      background: linear-gradient(135deg, var(--accent-strong), var(--accent));
+      color: var(--accent-contrast);
+      border-color: var(--border-strong);
+    }
+
+    .g-input {
+      width: 100%;
+      background-color: var(--surface-glass);
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .g-input:focus {
+      border-color: var(--border-strong);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+
+    .g-input::placeholder {
+      color: var(--text-muted);
+      opacity: 0.65;
+    }
+
+    /* =========================================================================
+       GÓI VUÔNG & Ô GAME VUÔNG VẮN
+       ========================================================================= */
+    .pack-box {
+      background-color: var(--surface);
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      backdrop-filter: blur(10px);
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.34);
+    }
+
+    .sq-tile {
+      background-color: var(--surface-elev);
+      border: 1.5px solid var(--border);
+      border-radius: 16px;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      transition: transform 0.16s ease, border-color 0.18s ease, box-shadow 0.22s ease;
+    }
+
+    .sq-tile:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-strong);
+      box-shadow: 0 12px 26px rgba(0, 0, 0, 0.42), 0 0 20px var(--accent-glow);
+    }
+
+    .sq-tile:active {
+      transform: scale(0.97);
+    }
+
+    .sq-thumb {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background-color: rgba(0, 0, 0, 0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+    }
+
+    .sq-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s ease;
+    }
+
+    .sq-tile:hover .sq-thumb img {
+      transform: scale(1.05);
+    }
+
+    /* Khung lồng ghép 16:9 */
+    .embed-box-16-9 {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      min-height: 220px;
+      border-radius: 14px;
+      border: 1.5px solid var(--border-strong);
+      background-color: #07080a;
+      display: block;
+    }
+
+    /* Thanh thông báo nổi không dùng alert() */
+    #toastBox {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-16px);
+      z-index: 90;
+      opacity: 0;
+      pointer-events: none;
+      max-width: min(92vw, 520px);
+      transition: opacity 0.22s ease, transform 0.22s ease;
+    }
+
+    #toastBox.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .swatch-btn.is-active {
+      outline: 2px solid var(--accent-strong);
+      border-color: var(--border-strong);
+      box-shadow: 0 0 14px var(--accent-glow);
+    }
+  </style>
+</head>
+<body>
+  <!-- Thông báo trạng thái -->
+  <div id="toastBox" role="status" aria-live="polite" class="g-card-elev px-4 py-2.5 text-xs sm:text-sm font-bold g-accent-text shadow-2xl text-center"></div>
+
+  <div class="portal-outer">
+    <div id="portalShell" class="portal-shell mode-16-9-boxed space-y-5">
+
+      <!-- =====================================================================
+           1. PHẦN ĐẦU TRANG & ĐIỀU KHIỂN NHANH (GRADIENT + 16:9 + QUẢN TRỊ)
+           ===================================================================== -->
+      <header class="g-card p-4 sm:p-6">
+        <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div class="text-center lg:text-left space-y-1.5">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-bold tracking-wider uppercase g-badge">
+              <span>⚔</span>
+              <span>Vũ Trụ Trò Chơi Indie</span>
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-black tracking-wide g-accent-text">
+              ANH HÙNG TRẢM
+            </h1>
+            <p class="text-xs sm:text-sm g-muted max-w-2xl leading-relaxed">
+              Cổng tổng hợp game thẻ bài, cờ chiến thuật ô lưới, đấu trường và bản thử nghiệm theo từng gói vuông. Chạm vào ô game để mở thẳng địa chỉ đã lưu.
+            </p>
+          </div>
+
+          <!-- Cụm nút nhanh: Đổi Gradient nhanh, Khung 16:9, Mục Quản Trị -->
+          <div class="flex flex-wrap items-center justify-center lg:justify-end gap-2">
+            <button id="cycleGradientBtn" type="button" class="btn-soft rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold cursor-pointer flex items-center gap-1.5">
+              <span>🌈</span>
+              <span id="currentThemeBtnLabel">Gradient: Vàng Kim</span>
+            </button>
+            <button id="cycleFrame169Btn" type="button" class="btn-soft rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold cursor-pointer flex items-center gap-1.5">
+              <span>🖥</span>
+              <span id="currentFrameBtnLabel">Khung: 16:9 Chuẩn</span>
+            </button>
+            <button id="openAdminBtn" type="button" class="btn-accent rounded-xl px-4 py-2.5 text-xs sm:text-sm font-extrabold cursor-pointer flex items-center gap-1.5">
+              <span>🔐</span>
+              <span id="adminStatusBtnLabel">Quản Trị (Khóa)</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Thanh tinh chỉnh chiều ngang 16:9 (Max-width & Tỷ lệ) -->
+        <div class="mt-4 pt-3.5 border-t border-white/10 grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+          <div class="g-card-elev px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <label for="maxWidthRange" class="font-bold g-accent-text shrink-0">Chiều ngang tối đa:</label>
+            <input id="maxWidthRange" type="range" min="640" max="1600" step="20" value="1180" class="w-full accent-amber-400 cursor-pointer">
+            <span id="maxWidthValue" class="font-mono font-bold g-muted shrink-0">1180px</span>
+          </div>
+          <div class="g-card-elev px-3.5 py-2.5 flex items-center justify-between gap-3">
+            <label for="frameScaleRange" class="font-bold g-accent-text shrink-0">Tỷ lệ phóng khung:</label>
+            <input id="frameScaleRange" type="range" min="0.8" max="1.15" step="0.05" value="1" class="w-full accent-amber-400 cursor-pointer">
+            <span id="frameScaleValue" class="font-mono font-bold g-muted shrink-0">100%</span>
+          </div>
+        </div>
+      </header>
+
+      <!-- =====================================================================
+           2. KHUNG LỒNG GHÉP GAME 16:9 (MỞ KHI BẤM LỒNG GHÉP / MỞ GAME)
+           ===================================================================== -->
+      <section id="embedSection" class="hidden g-card p-4 sm:p-5 space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="min-w-0">
+            <div class="text-[11px] font-bold uppercase tracking-wider g-accent">Khung lồng ghép 16:9</div>
+            <h2 id="embedTitle" class="text-base sm:text-xl font-extrabold g-accent-text truncate">Đang mở game...</h2>
+            <p id="embedUrl" class="text-xs g-muted truncate"></p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <a id="embedExternalLink" href="#" target="_blank" rel="noopener noreferrer" class="btn-soft rounded-xl px-3 py-2 text-xs font-bold">
+              ↗ Mở tab mới
+            </a>
+            <button id="closeEmbedBtn" type="button" class="btn-accent rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer">
+              ✕ Đóng khung
+            </button>
+          </div>
+        </div>
+        <iframe id="embedIframe" title="Khung chơi game 16:9" class="embed-box-16-9" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+      </section>
+
+      <!-- =====================================================================
+           3. XẾP GAME THEO CÁC MỤC GÓI VUÔNG CÓ TÊN RÕ RÀNG
+           ===================================================================== -->
+      <section aria-label="Danh sách gói vuông trò chơi" class="space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex items-center gap-2">
+            <h2 class="text-lg sm:text-2xl font-extrabold g-accent-text">Các Mục Gói Vuông</h2>
+            <span id="totalGamesBadge" class="px-2.5 py-0.5 rounded-full text-xs font-bold g-badge">0 game</span>
+          </div>
+          <div id="packFilterChips" class="flex flex-wrap gap-1.5"></div>
+        </div>
+
+        <div id="packsRenderArea" class="space-y-5"></div>
+      </section>
+
+      <!-- =====================================================================
+           4. MỤC LƯU ĐỊA CHỈ GAME (ADDRESS VAULT / URL DIRECTORY)
+           ===================================================================== -->
+      <section aria-label="Mục lưu địa chỉ game" class="g-card p-4 sm:p-6 space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-white/10 pb-3">
+          <div>
+            <h2 class="text-lg sm:text-xl font-extrabold g-accent-text">🔗 Mục Lưu Địa Chỉ Game (Address Vault)</h2>
+            <p class="text-xs sm:text-sm g-muted">
+              Lưu và quản lý đường dẫn tương đối (<code class="g-accent-text">./giao-uoc-linh-hon/index.html</code>) hoặc liên kết đầy đủ, gán nhanh cho game hoặc mở thẳng.
+            </p>
+          </div>
+          <span id="vaultCountBadge" class="px-3 py-1 rounded-full text-xs font-bold g-badge self-start sm:self-auto">0 địa chỉ</span>
+        </div>
+
+        <!-- Form thêm / cập nhật địa chỉ trong danh mục địa chỉ -->
+        <form id="vaultForm" class="g-card-elev p-3.5 sm:p-4 grid grid-cols-1 sm:grid-cols-12 gap-2.5 items-end">
+          <input type="hidden" id="vaultEditId">
+          <div class="sm:col-span-4">
+            <label for="vaultLabelInput" class="block text-xs font-bold mb-1 g-accent-text">Nhãn / Tên địa chỉ *</label>
+            <input id="vaultLabelInput" type="text" required placeholder="VD: Bản Giao Ước v2" class="g-input">
+          </div>
+          <div class="sm:col-span-5">
+            <label for="vaultUrlInput" class="block text-xs font-bold mb-1 g-accent-text">Địa chỉ / Đường dẫn game *</label>
+            <input id="vaultUrlInput" type="text" required placeholder="VD: ./giao-uoc-linh-hon/index.html" class="g-input">
+          </div>
+          <div class="sm:col-span-3 flex gap-2">
+            <button type="submit" id="vaultSaveBtn" class="btn-accent rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold cursor-pointer flex-1">
+              ＋ Lưu địa chỉ
+            </button>
+            <button type="button" id="vaultCancelEditBtn" class="hidden btn-soft rounded-xl px-2.5 py-2.5 text-xs font-bold cursor-pointer">
+              Hủy
+            </button>
+          </div>
+        </form>
+
+        <!-- Danh sách địa chỉ đã lưu -->
+        <div id="vaultListArea" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+      </section>
+
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       5. MỤC QUẢN TRỊ (ADMIN PANEL — CÓ KHÓA/MỞ KHÓA, MẶT KHẨU MẶC ĐỊNH 1234)
+       ========================================================================= -->
+  <div id="adminModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-3 sm:p-5 overflow-y-auto">
+    <div class="g-card w-full max-w-3xl p-4 sm:p-6 my-auto space-y-4 max-h-[92dvh] overflow-y-auto">
+      <div class="flex items-center justify-between gap-2 border-b border-white/10 pb-3">
+        <div>
+          <h2 class="text-lg sm:text-2xl font-extrabold g-accent-text">🔐 Mục Quản Trị — Anh Hùng Trảm</h2>
+          <p id="adminModalSubtitle" class="text-xs sm:text-sm g-muted">
+            Mật khẩu mặc định: <strong class="g-accent-text">1234</strong>. Mở khóa để cấu hình Gradient, Khung 16:9, Gói Vuông, Địa Chỉ Game và Xuất/Nhập dữ liệu.
+          </p>
+        </div>
+        <button id="closeAdminModalBtn" type="button" class="btn-soft rounded-xl px-3 py-1.5 text-sm font-bold cursor-pointer">✕</button>
+      </div>
+
+      <!-- Khung đăng nhập quản trị -->
+      <div id="adminLoginPanel" class="g-card-elev p-4 space-y-3">
+        <label for="adminPassInput" class="block text-xs sm:text-sm font-bold g-accent-text">Nhập mật khẩu quản trị</label>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input id="adminPassInput" type="password" placeholder="Nhập mật khẩu (mặc định: 1234)" class="g-input flex-1">
+          <button id="unlockAdminBtn" type="button" class="btn-accent rounded-xl px-5 py-2.5 text-sm font-extrabold cursor-pointer shrink-0">
+            🔓 Mở khóa quản trị
+          </button>
+        </div>
+      </div>
+
+      <!-- Nội dung quản trị đầy đủ sau khi mở khóa -->
+      <div id="adminWorkspace" class="hidden space-y-5">
+        <div class="flex flex-wrap items-center justify-between gap-2 g-card-elev px-4 py-2.5">
+          <span class="text-xs font-extrabold g-accent-text">✔ Đang mở khóa chế độ Quản Trị</span>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="lockAdminBtn" type="button" class="btn-soft rounded-lg px-3 py-1.5 text-xs font-bold cursor-pointer">
+              🔒 Khóa lại
+            </button>
+          </div>
+        </div>
+
+        <!-- 5.1 Đổi mật khẩu quản trị -->
+        <div class="g-card-elev p-4 space-y-2.5">
+          <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider g-accent-text">🔑 Đổi mật khẩu quản trị</h3>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="newAdminPassInput" type="password" minlength="4" placeholder="Mật khẩu mới (tối thiểu 4 ký tự)" class="g-input flex-1">
+            <button id="saveNewPassBtn" type="button" class="btn-soft rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold cursor-pointer shrink-0">
+              Lưu mật khẩu mới
+            </button>
+          </div>
+        </div>
+
+        <!-- 5.2 Cài đặt màu giao diện & nền Gradient -->
+        <div class="g-card-elev p-4 space-y-3">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider g-accent-text">🌈 Cài đặt màu nền Gradient &amp; Giao diện</h3>
+            <span id="adminThemeCurrentText" class="text-xs font-semibold g-muted">Đang chọn: Vàng Kim</span>
+          </div>
+          <div id="adminGradientSwatches" class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+            <button type="button" data-theme="vang-kim" class="swatch-btn btn-soft rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold cursor-pointer flex items-center gap-2">
+              <span class="w-4 h-4 rounded-full shrink-0 border border-white/40" style="background:linear-gradient(135deg,#ffe68c,#b47910)"></span>
+              <span>Vàng Kim</span>
+            </button>
+            <button type="button" data-theme="do-huyet" class="swatch-btn btn-soft rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold cursor-pointer flex items-center gap-2">
+              <span class="w-4 h-4 rounded-full shrink-0 border border-white/40" style="background:linear-gradient(135deg,#ff6b81,#8a0c22)"></span>
+              <span>Đỏ Huyết</span>
+            </button>
+            <button type="button" data-theme="xanh-ngoc-la" class="swatch-btn btn-soft rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold cursor-pointer flex items-center gap-2">
+              <span class="w-4 h-4 rounded-full shrink-0 border border-white/40" style="background:linear-gradient(135deg,#6ef2b8,#0b6e4f)"></span>
+              <span>Xanh Ngọc / Lá</span>
+            </button>
+            <button type="button" data-theme="cam-ruc" class="swatch-btn btn-soft rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold cursor-pointer flex items-center gap-2">
+              <span class="w-4 h-4 rounded-full shrink-0 border border-white/40" style="background:linear-gradient(135deg,#ffb86c,#b83d07)"></span>
+              <span>Cam Rực</span>
+            </button>
+            <button type="button" data-theme="hong-tim" class="swatch-btn btn-soft rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold cursor-pointer flex items-center gap-2">
+              <span class="w-4 h-4 rounded-full shrink-0 border border-white/40" style="background:linear-gradient(135deg,#ff99d4,#6b1d78)"></span>
+              <span>Hồng Tím</span>
+            </button>
+            <button type="button" data-theme="trang-bac" class="swatch-btn btn-soft rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold cursor-pointer flex items-center gap-2">
+              <span class="w-4 h-4 rounded-full shrink-0 border border-slate-500/40" style="background:linear-gradient(135deg,#ffffff,#cbd5e1)"></span>
+              <span>Trắng Bạc</span>
+            </button>
+            <button type="button" data-theme="xam-than" class="swatch-btn btn-soft rounded-xl px-3 py-2.5 text-xs sm:text-sm font-bold cursor-pointer flex items-center gap-2">
+              <span class="w-4 h-4 rounded-full shrink-0 border border-white/30" style="background:linear-gradient(135deg,#94a3b8,#1e293b)"></span>
+              <span>Xám Than</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5.3 Cài đặt khung chiều ngang 16:9 -->
+        <div class="g-card-elev p-4 space-y-3">
+          <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider g-accent-text">🖥 Cài đặt khung chiều ngang 16:9</h3>
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" data-frame-mode="16-9-boxed" class="frame-mode-btn btn-soft rounded-xl px-3 py-2 text-xs font-bold cursor-pointer">
+              16:9 Canh Giữa
+            </button>
+            <button type="button" data-frame-mode="16-9-wide" class="frame-mode-btn btn-soft rounded-xl px-3 py-2 text-xs font-bold cursor-pointer">
+              16:9 Tràn Khung
+            </button>
+            <button type="button" data-frame-mode="responsive" class="frame-mode-btn btn-soft rounded-xl px-3 py-2 text-xs font-bold cursor-pointer">
+              Toàn Màn Hình / Đáp Ứng
+            </button>
+          </div>
+          <label class="flex items-center gap-2.5 text-xs sm:text-sm font-semibold cursor-pointer pt-1">
+            <input id="adminEmbedToggleCheck" type="checkbox" class="w-4 h-4 rounded">
+            <span>Mở game lồng ghép trong khung 16:9 khi bấm vào ô game (tắt để mở thẳng địa chỉ game)</span>
+          </label>
+        </div>
+
+        <!-- 5.4 Tạo / Đổi tên Mục Gói Vuông -->
+        <div class="g-card-elev p-4 space-y-3">
+          <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider g-accent-text">▣ Tạo &amp; Đổi tên Mục Gói Vuông</h3>
+          <div class="flex flex-col sm:flex-row gap-2">
+            <input id="newPackNameInput" type="text" maxlength="60" placeholder="Tên gói vuông mới (VD: Gói Cổ Tích Hắc Ám)" class="g-input flex-1">
+            <button id="addPackBtn" type="button" class="btn-accent rounded-xl px-4 py-2.5 text-xs sm:text-sm font-bold cursor-pointer shrink-0">
+              ＋ Thêm gói vuông
+            </button>
+          </div>
+          <div id="adminPackList" class="space-y-2"></div>
+        </div>
+
+        <!-- 5.5 Thêm / Sửa Game & Gắn Địa Chỉ -->
+        <div class="g-card-elev p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h3 id="adminGameFormTitle" class="text-xs sm:text-sm font-extrabold uppercase tracking-wider g-accent-text">
+              🎮 Thêm Game Mới Vào Gói Vuông
+            </h3>
+            <button id="adminNewGameBtn" type="button" class="btn-soft rounded-lg px-2.5 py-1 text-xs font-semibold cursor-pointer">
+              Tạo mới
+            </button>
+          </div>
+
+          <form id="adminGameForm" class="space-y-3">
+            <input type="hidden" id="adminGameEditId">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="adminGameTitle" class="block text-xs font-bold mb-1 g-accent-text">Tên game *</label>
+                <input id="adminGameTitle" type="text" required maxlength="80" placeholder="VD: Liên Minh Tất Sát" class="g-input">
+              </div>
+              <div>
+                <label for="adminGamePack" class="block text-xs font-bold mb-1 g-accent-text">Thuộc gói vuông *</label>
+                <select id="adminGamePack" class="g-input"></select>
+              </div>
+            </div>
+
+            <div>
+              <label for="adminGameUrl" class="block text-xs font-bold mb-1 g-accent-text">Địa chỉ / Link game *</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="adminGameUrl" type="text" required placeholder="./lien-minh-tat-sat/index.html hoặc https://..." class="g-input flex-1">
+                <select id="adminPickFromVaultSelect" class="g-input sm:w-56">
+                  <option value="">-- Chọn từ Kho Địa Chỉ --</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label for="adminGameCover" class="block text-xs font-bold mb-1 g-accent-text">Ảnh bìa vuông (đường dẫn hoặc URL ảnh)</label>
+              <div class="flex flex-col sm:flex-row gap-2">
+                <input id="adminGameCover" type="text" placeholder="./assets/lien-minh.png hoặc https://..." class="g-input flex-1">
+                <label class="btn-soft rounded-xl px-3.5 py-2.5 text-xs sm:text-sm font-bold cursor-pointer text-center shrink-0">
+                  <span>🖼 Chọn ảnh</span>
+                  <input id="adminGameCoverFile" type="file" accept="image/*" class="hidden">
+                </label>
+              </div>
+            </div>
+
+            <div>
+              <label for="adminGameDesc" class="block text-xs font-bold mb-1 g-accent-text">Mô tả ngắn</label>
+              <input id="adminGameDesc" type="text" maxlength="160" placeholder="Mô tả ngắn gọn về lối chơi hoặc ghi chú phiên bản..." class="g-input">
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button id="restoreDefaultAllBtn" type="button" class="btn-soft rounded-xl px-3 py-2 text-xs font-bold cursor-pointer">
+                ↺ Khôi phục dữ liệu mẫu
+              </button>
+              <button type="submit" class="btn-accent rounded-xl px-5 py-2.5 text-xs sm:text-sm font-extrabold cursor-pointer">
+                💾 Lưu game vào gói vuông
+              </button>
+            </div>
+          </form>
+
+          <div id="adminGamesManageList" class="space-y-2 pt-2 border-t border-white/10 max-h-56 overflow-y-auto pr-1"></div>
+        </div>
+
+        <!-- 5.6 Xuất / Nhập JSON & Sao chép mã HTML tĩnh cho GitHub Pages -->
+        <div class="g-card-elev p-4 space-y-3">
+          <h3 class="text-xs sm:text-sm font-extrabold uppercase tracking-wider g-accent-text">📦 Xuất / Nhập JSON &amp; Mã HTML Tĩnh (GitHub Pages)</h3>
+          <div class="flex flex-wrap gap-2">
+            <button id="exportJsonFileBtn" type="button" class="btn-accent rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer">
+              ⬇ Tải file JSON
+            </button>
+            <button id="importJsonTextBtn" type="button" class="btn-soft rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer">
+              ⬆ Nhập JSON từ ô bên dưới
+            </button>
+            <button id="copyJsonTextBtn" type="button" class="btn-soft rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer">
+              📋 Sao chép JSON
+            </button>
+            <button id="copyStaticHtmlBtn" type="button" class="btn-soft rounded-xl px-3.5 py-2 text-xs font-bold cursor-pointer">
+              📄 Sao chép mã HTML tĩnh
+            </button>
+          </div>
+          <textarea id="adminJsonArea" rows="6" class="g-input font-mono text-xs leading-relaxed" spellcheck="false"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* =====================================================================
+         HẰNG SỐ LƯU TRỮ LOCALSTORAGE
+         ===================================================================== */
+      const STORAGE_KEYS = {
+        theme: "aht_grad_theme_v1",
+        frame: "aht_grad_frame_v1",
+        packs: "aht_grad_packs_v1",
+        games: "aht_grad_games_v1",
+        vault: "aht_grad_vault_v1",
+        pass: "aht_grad_admin_pass_v1"
+      };
+
+      const THEMES = {
+        "vang-kim": { name: "Vàng Kim" },
+        "do-huyet": { name: "Đỏ Huyết" },
+        "xanh-ngoc-la": { name: "Xanh Ngọc / Lá" },
+        "cam-ruc": { name: "Cam Rực" },
+        "hong-tim": { name: "Hồng Tím" },
+        "trang-bac": { name: "Trắng Bạc" },
+        "xam-than": { name: "Xám Than" }
+      };
+
+      const THEME_ORDER = Object.keys(THEMES);
+      const FRAME_MODES = ["16-9-boxed", "16-9-wide", "responsive"];
+
+      const DEFAULT_PACKS = [
+        "Gói Thẻ Bài & Giao Ước",
+        "Gói Chiến Thuật & Quân Kỳ",
+        "Gói Đấu Trường & Tất Sát",
+        "Gói Dân Gian & Bản Thử Nghiệm"
+      ];
+
+      const DEFAULT_GAMES = [
+        {
+          id: "giao-uoc-linh-hon",
+          title: "Giao Ước Linh Hồn",
+          pack: "Gói Thẻ Bài & Giao Ước",
+          url: "./giao-uoc-linh-hon/index.html",
+          cover: "./assets/giao-uoc-linh-hon.png",
+          desc: "Thẻ bài ẩn vai trò, ký giao ước trong Mộ và rút quẻ đổi vận."
+        },
+        {
+          id: "lenh-quan-ky",
+          title: "Lệnh Quân Kỳ",
+          pack: "Gói Chiến Thuật & Quân Kỳ",
+          url: "./lenh-quan-ky/index.html",
+          cover: "./assets/lenh-quan-ky.png",
+          desc: "Điều quân trên bản đồ ô lưới và bẻ gãy đội hình đối phương."
+        },
+        {
+          id: "lien-minh-tat-sat",
+          title: "Liên Minh Tất Sát",
+          pack: "Gói Đấu Trường & Tất Sát",
+          url: "./lien-minh-tat-sat/index.html",
+          cover: "./assets/lien-minh-tat-sat.png",
+          desc: "Đấu bài chiến thuật ghép chuỗi chiêu thức và dứt điểm dứt khoát."
+        },
+        {
+          id: "co-tich-khan-do",
+          title: "Cổ Tích Khăn Đỏ",
+          pack: "Gói Dân Gian & Bản Thử Nghiệm",
+          url: "./co-tich-khan-do/index.html",
+          cover: "./assets/khan-do.png",
+          desc: "Bản ý tưởng dân gian tà tích đang thử nghiệm cơ chế mới."
+        }
+      ];
+
+      const DEFAULT_VAULT = [
+        {
+          id: "v-giao-uoc",
+          label: "Giao Ước Linh Hồn (Bản chính)",
+          url: "./giao-uoc-linh-hon/index.html"
+        },
+        {
+          id: "v-quan-ky",
+          label: "Lệnh Quân Kỳ (Bản thử nghiệm)",
+          url: "./lenh-quan-ky/index.html"
+        },
+        {
+          id: "v-tat-sat",
+          label: "Liên Minh Tất Sát (Đấu bài)",
+          url: "./lien-minh-tat-sat/index.html"
+        },
+        {
+          id: "v-khan-do",
+          label: "Cổ Tích Khăn Đỏ (Bản nháp)",
+          url: "./co-tich-khan-do/index.html"
+        }
+      ];
+
+      /* =====================================================================
+         TRẠNG THÁI ỨNG DỤNG
+         ===================================================================== */
+      let state = {
+        theme: "vang-kim",
+        frame: {
+          mode: "16-9-boxed",
+          maxWidth: 1180,
+          scale: 1,
+          embedIn169: true
+        },
+        packs: DEFAULT_PACKS.slice(),
+        games: DEFAULT_GAMES.map((g) => Object.assign({}, g)),
+        vault: DEFAULT_VAULT.map((v) => Object.assign({}, v)),
+        activePackFilter: "all",
+        adminUnlocked: false
+      };
+
+      let toastTimeout = null;
+
+      function $(sel) {
+        return document.querySelector(sel);
+      }
+
+      function escapeHtml(str) {
+        return String(str || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function makeUid(prefix) {
+        return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).slice(2, 7)}`;
+      }
+
+      function showToast(msg) {
+        const box = $("#toastBox");
+        if (!box) return;
+        box.textContent = msg;
+        box.classList.add("show");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          box.classList.remove("show");
+        }, 2600);
+      }
+
+      function makeSquareFallback(title, pack) {
+        const t = encodeURIComponent((title || "ANH HÙNG TRẢM").slice(0, 18));
+        const p = encodeURIComponent((pack || "Gói Vuông").slice(0, 16));
+        return `https://placehold.co/480x480/1b1208/ffe68c?text=${t}%0A${p}`;
+      }
+
+      function copyToClipboard(text, okMsg) {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        ta.style.top = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+
+        let copied = false;
+        try {
+          copied = document.execCommand("copy");
+        } catch (err) {
+          copied = false;
+        }
+        ta.remove();
+
+        if (copied) {
+          showToast(okMsg);
+        } else if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text)
+            .then(() => showToast(okMsg))
+            .catch(() => showToast("Không thể sao chép trên thiết bị này"));
+        } else {
+          showToast("Không thể sao chép trên thiết bị này");
+        }
+      }
+
+      /* =====================================================================
+         NẠP & LƯU DỮ LIỆU LOCALSTORAGE
+         ===================================================================== */
+      function safeReadJson(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          return raw ? JSON.parse(raw) : null;
+        } catch (err) {
+          return null;
+        }
+      }
+
+      function safeWriteJson(key, val) {
+        try {
+          localStorage.setItem(key, JSON.stringify(val));
+          return true;
+        } catch (err) {
+          showToast("Bộ nhớ trình duyệt đầy hoặc bị chặn lưu trữ");
+          return false;
+        }
+      }
+
+      function normalizeGameItem(item) {
+        if (!item || typeof item !== "object") return null;
+        const title = String(item.title || "").trim();
+        const url = String(item.url || "").trim();
+        if (!title || !url) return null;
+        const pack = String(item.pack || "").trim() || (state.packs[0] || DEFAULT_PACKS[0]);
+        return {
+          id: String(item.id || makeUid("game")),
+          title,
+          pack,
+          url,
+          cover: String(item.cover || "").trim(),
+          desc: String(item.desc || "").trim()
+        };
+      }
+
+      function normalizeVaultItem(item) {
+        if (!item || typeof item !== "object") return null;
+        const url = String(item.url || "").trim();
+        if (!url) return null;
+        const label = String(item.label || item.name || url).trim();
+        return {
+          id: String(item.id || makeUid("vault")),
+          label,
+          url
+        };
+      }
+
+      function loadAllState() {
+        const savedTheme = localStorage.getItem(STORAGE_KEYS.theme);
+        if (savedTheme && THEMES[savedTheme]) {
+          state.theme = savedTheme;
+        }
+
+        const savedFrame = safeReadJson(STORAGE_KEYS.frame);
+        if (savedFrame && typeof savedFrame === "object") {
+          if (FRAME_MODES.includes(savedFrame.mode)) state.frame.mode = savedFrame.mode;
+          if (typeof savedFrame.maxWidth === "number") {
+            state.frame.maxWidth = Math.min(1600, Math.max(640, savedFrame.maxWidth));
+          }
+          if (typeof savedFrame.scale === "number") {
+            state.frame.scale = Math.min(1.15, Math.max(0.8, savedFrame.scale));
+          }
+          if (typeof savedFrame.embedIn169 === "boolean") {
+            state.frame.embedIn169 = savedFrame.embedIn169;
+          }
+        }
+
+        const savedPacks = safeReadJson(STORAGE_KEYS.packs);
+        if (Array.isArray(savedPacks) && savedPacks.length) {
+          state.packs = savedPacks.map((p) => String(p || "").trim()).filter(Boolean);
+        }
+
+        const savedGames = safeReadJson(STORAGE_KEYS.games);
+        if (Array.isArray(savedGames)) {
+          state.games = savedGames.map(normalizeGameItem).filter(Boolean);
+        }
+
+        const savedVault = safeReadJson(STORAGE_KEYS.vault);
+        if (Array.isArray(savedVault)) {
+          state.vault = savedVault.map(normalizeVaultItem).filter(Boolean);
+        }
+
+        // Đảm bảo mọi gói của game đều có trong danh sách gói vuông
+        state.games.forEach((g) => {
+          if (g.pack && !state.packs.includes(g.pack)) {
+            state.packs.push(g.pack);
+          }
+        });
+      }
+
+      /* =====================================================================
+         MÀU GRADIENT & TÙY CHỈNH KHUNG 16:9
+         ===================================================================== */
+      function applyTheme(themeKey, notify) {
+        const key = THEMES[themeKey] ? themeKey : "vang-kim";
+        state.theme = key;
+        document.documentElement.setAttribute("data-theme", key);
+        safeWriteJson(STORAGE_KEYS.theme, key);
+
+        const label = THEMES[key].name;
+        const btnLabel = $("#currentThemeBtnLabel");
+        const adminText = $("#adminThemeCurrentText");
+        if (btnLabel) btnLabel.textContent = `Gradient: ${label}`;
+        if (adminText) adminText.textContent = `Đang chọn: ${label}`;
+
+        document.querySelectorAll("#adminGradientSwatches .swatch-btn").forEach((b) => {
+          b.classList.toggle("is-active", b.dataset.theme === key);
+        });
+
+        if (notify) showToast(`Đã chuyển nền Gradient: ${label}`);
+      }
+
+      function cycleTheme() {
+        const idx = THEME_ORDER.indexOf(state.theme);
+        const next = THEME_ORDER[(idx + 1) % THEME_ORDER.length];
+        applyTheme(next, true);
+      }
+
+      function getFrameModeLabel(mode) {
+        if (mode === "16-9-boxed") return "Khung: 16:9 Chuẩn";
+        if (mode === "16-9-wide") return "Khung: 16:9 Tràn";
+        return "Khung: Đáp Ứng";
+      }
+
+      function applyFrameSettings(notify) {
+        const shell = $("#portalShell");
+        if (shell) {
+          shell.classList.remove("mode-16-9-boxed", "mode-16-9-wide");
+          if (state.frame.mode === "16-9-boxed") shell.classList.add("mode-16-9-boxed");
+          if (state.frame.mode === "16-9-wide") shell.classList.add("mode-16-9-wide");
+          shell.style.setProperty("--frame-max-w", `${state.frame.maxWidth}px`);
+          shell.style.setProperty("--frame-scale", String(state.frame.scale));
+        }
+
+        const frameBtn = $("#currentFrameBtnLabel");
+        if (frameBtn) frameBtn.textContent = getFrameModeLabel(state.frame.mode);
+
+        const mwRange = $("#maxWidthRange");
+        const mwVal = $("#maxWidthValue");
+        if (mwRange) mwRange.value = String(state.frame.maxWidth);
+        if (mwVal) mwVal.textContent = `${state.frame.maxWidth}px`;
+
+        const scRange = $("#frameScaleRange");
+        const scVal = $("#frameScaleValue");
+        if (scRange) scRange.value = String(state.frame.scale);
+        if (scVal) scVal.textContent = `${Math.round(state.frame.scale * 100)}%`;
+
+        const embedChk = $("#adminEmbedToggleCheck");
+        if (embedChk) embedChk.checked = !!state.frame.embedIn169;
+
+        document.querySelectorAll(".frame-mode-btn").forEach((btn) => {
+          btn.classList.toggle("is-active", btn.dataset.frameMode === state.frame.mode);
+        });
+
+        safeWriteJson(STORAGE_KEYS.frame, state.frame);
+        if (notify) showToast(`Đã đổi chế độ khung: ${getFrameModeLabel(state.frame.mode)}`);
+      }
+
+      function cycleFrameMode() {
+        const idx = FRAME_MODES.indexOf(state.frame.mode);
+        state.frame.mode = FRAME_MODES[(idx + 1) % FRAME_MODES.length];
+        applyFrameSettings(true);
+      }
+
+      /* =====================================================================
+         MỞ GAME (LỒNG GHÉP 16:9 HOẶC MỞ ĐỊA CHỈ TRỰC TIẾP)
+         ===================================================================== */
+      function launchGame(game) {
+        if (!game || !game.url) {
+          showToast("Game chưa có địa chỉ đường dẫn. Hãy thêm hoặc gán địa chỉ trước.");
+          return;
+        }
+        if (!state.frame.embedIn169) {
+          window.open(game.url, "_blank", "noopener,noreferrer");
+          return;
+        }
+
+        const sec = $("#embedSection");
+        const iframe = $("#embedIframe");
+        const titleEl = $("#embedTitle");
+        const urlEl = $("#embedUrl");
+        const extLink = $("#embedExternalLink");
+
+        if (titleEl) titleEl.textContent = game.title;
+        if (urlEl) urlEl.textContent = `Địa chỉ: ${game.url} · Gói: ${game.pack}`;
+        if (extLink) extLink.href = game.url;
+        if (iframe) iframe.src = game.url;
+        if (sec) {
+          sec.classList.remove("hidden");
+          sec.scrollIntoView({ behavior: "smooth", block: "nearest" });
+        }
+        showToast(`Đang mở lồng ghép 16:9: ${game.title}`);
+      }
+
+      function closeEmbedFrame() {
+        const sec = $("#embedSection");
+        const iframe = $("#embedIframe");
+        if (iframe) iframe.src = "about:blank";
+        if (sec) sec.classList.add("hidden");
+      }
+
+      /* =====================================================================
+         HIỂN THỊ CÁC MỤC GÓI VUÔNG & Ô GAME
+         ===================================================================== */
+      function renderPackFilters() {
+        const bar = $("#packFilterChips");
+        if (!bar) return;
+
+        const chips = [
+          `<button type="button" data-filter-pack="all" class="${state.activePackFilter === "all" ? "btn-accent" : "btn-soft"} rounded-lg px-3 py-1.5 text-xs font-bold cursor-pointer">Tất cả gói (${state.packs.length})</button>`
+        ];
+
+        state.packs.forEach((pName) => {
+          const active = state.activePackFilter === pName;
+          const cnt = state.games.filter((g) => g.pack === pName).length;
+          chips.push(
+            `<button type="button" data-filter-pack="${escapeHtml(pName)}" class="${active ? "btn-accent" : "btn-soft"} rounded-lg px-3 py-1.5 text-xs font-semibold cursor-pointer">${escapeHtml(pName)} (${cnt})</button>`
+          );
+        });
+
+        bar.innerHTML = chips.join("");
+      }
+
+      function renderPacksAndGames() {
+        renderPackFilters();
+        const area = $("#packsRenderArea");
+        const totalBadge = $("#totalGamesBadge");
+        if (!area) return;
+
+        const packsToShow = state.activePackFilter === "all"
+          ? state.packs
+          : state.packs.filter((p) => p === state.activePackFilter);
+
+        const filteredCount = packsToShow.reduce(
+          (sum, p) => sum + state.games.filter((g) => g.pack === p).length,
+          0
+        );
+        if (totalBadge) {
+          totalBadge.textContent = `${filteredCount} / ${state.games.length} game`;
+        }
+
+        if (!packsToShow.length) {
+          area.innerHTML = `<div class="pack-box p-6 text-center text-sm g-muted">Chưa có gói vuông nào. Mở Quản Trị để tạo gói vuông.</div>`;
+          return;
+        }
+
+        area.innerHTML = packsToShow.map((packName) => {
+          const items = state.games.filter((g) => g.pack === packName);
+          const tilesHtml = items.length
+            ? items.map((g) => {
+              const safeTitle = escapeHtml(g.title);
+              const safeDesc = escapeHtml(g.desc || "Chạm để mở địa chỉ game.");
+              const fallbackUrl = makeSquareFallback(g.title, g.pack);
+              const imgSrc = escapeHtml(g.cover || fallbackUrl);
+              const safeFallback = escapeHtml(fallbackUrl);
+
+              return `
+                <article class="sq-tile">
+                  <button type="button" data-launch-game="${escapeHtml(g.id)}" class="sq-thumb mb-2.5" title="Mở ${safeTitle}">
+                    <img
+                      src="${imgSrc}"
+                      alt="${safeTitle}"
+                      loading="lazy"
+                      onerror="if(this.dataset.fb!=='1'){this.dataset.fb='1';this.src='${safeFallback}';}"
+                    >
+                  </button>
+                  <button type="button" data-launch-game="${escapeHtml(g.id)}" class="text-sm sm:text-base font-extrabold g-accent-text leading-snug line-clamp-2 cursor-pointer hover:underline mb-1">
+                    ${safeTitle}
+                  </button>
+                  <p class="text-[11px] sm:text-xs g-muted leading-snug line-clamp-2 mb-2">
+                    ${safeDesc}
+                  </p>
+                  <div class="w-full mt-auto pt-1 flex items-center justify-between gap-1.5 text-[11px]">
+                    <span class="truncate g-muted" title="${escapeHtml(g.url)}">${escapeHtml(g.url)}</span>
+                    <button type="button" data-launch-game="${escapeHtml(g.id)}" class="btn-accent rounded-lg px-2.5 py-1 font-bold cursor-pointer shrink-0">
+                      Chơi
+                    </button>
+                  </div>
+                </article>
+              `;
+            }).join("")
+            : `<div class="col-span-full g-card-elev p-5 text-center text-xs sm:text-sm g-muted">
+                Gói vuông <strong>${escapeHtml(packName)}</strong> chưa có game. Mở Quản Trị để thêm game vào gói này.
+              </div>`;
+
+          return `
+            <section class="pack-box p-4 sm:p-5">
+              <div class="flex items-center justify-between gap-2 mb-3.5 pb-2.5 border-b border-white/10">
+                <h3 class="text-base sm:text-xl font-extrabold g-accent-text flex items-center gap-2">
+                  <span>▣</span>
+                  <span>${escapeHtml(packName)}</span>
+                </h3>
+                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold g-badge">${items.length} ô game</span>
+              </div>
+              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4">
+                ${tilesHtml}
+              </div>
+            </section>
+          `;
+        }).join("");
+      }
+
+      /* =====================================================================
+         MỤC LƯU ĐỊA CHỈ GAME (ADDRESS VAULT)
+         ===================================================================== */
+      function renderAddressVault() {
+        const listEl = $("#vaultListArea");
+        const badge = $("#vaultCountBadge");
+        if (badge) badge.textContent = `${state.vault.length} địa chỉ`;
+        if (!listEl) return;
+
+        if (!state.vault.length) {
+          listEl.innerHTML = `<div class="col-span-full g-card-elev p-4 text-center text-xs sm:text-sm g-muted">Chưa có địa chỉ game nào trong danh mục. Nhập địa chỉ ở biểu mẫu phía trên để lưu.</div>`;
+          return;
+        }
+
+        const gameOptions = state.games.map((g) => `<option value="${escapeHtml(g.id)}">${escapeHtml(g.title)}</option>`).join("");
+
+        listEl.innerHTML = state.vault.map((item) => `
+          <div class="g-card-elev p-3.5 space-y-2.5">
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <div class="text-sm font-extrabold g-accent-text truncate">${escapeHtml(item.label)}</div>
+                <div class="text-xs g-muted break-all mt-0.5">${escapeHtml(item.url)}</div>
+              </div>
+              <button type="button" data-vault-open="${escapeHtml(item.id)}" class="btn-accent rounded-lg px-2.5 py-1.5 text-xs font-bold cursor-pointer shrink-0">
+                ▶ Mở
+              </button>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-white/10">
+              <button type="button" data-vault-copy="${escapeHtml(item.id)}" class="btn-soft rounded-lg px-2.5 py-1 text-[11px] font-bold cursor-pointer">
+                📋 Sao chép
+              </button>
+              <button type="button" data-vault-edit="${escapeHtml(item.id)}" class="btn-soft rounded-lg px-2.5 py-1 text-[11px] font-bold cursor-pointer">
+                ✎ Sửa
+              </button>
+              <button type="button" data-vault-del="${escapeHtml(item.id)}" class="btn-soft rounded-lg px-2.5 py-1 text-[11px] font-bold cursor-pointer" style="color:var(--danger)">
+                ✕ Xóa
+              </button>
+              ${state.games.length ? `
+                <div class="flex items-center gap-1 ml-auto">
+                  <select data-vault-target-game="${escapeHtml(item.id)}" class="g-input py-1 px-2 text-[11px] w-32 sm:w-36">
+                    ${gameOptions}
+                  </select>
+                  <button type="button" data-vault-assign="${escapeHtml(item.id)}" class="btn-soft rounded-lg px-2 py-1 text-[11px] font-bold cursor-pointer">
+                    Gán
+                  </button>
+                </div>
+              ` : ""}
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function resetVaultForm() {
+        $("#vaultEditId").value = "";
+        $("#vaultLabelInput").value = "";
+        $("#vaultUrlInput").value = "";
+        $("#vaultSaveBtn").textContent = "＋ Lưu địa chỉ";
+        $("#vaultCancelEditBtn").classList.add("hidden");
+      }
+
+      function handleVaultSubmit(e) {
+        e.preventDefault();
+        const editId = $("#vaultEditId").value.trim();
+        const label = $("#vaultLabelInput").value.trim();
+        const url = $("#vaultUrlInput").value.trim();
+        if (!label || !url) {
+          showToast("Vui lòng nhập nhãn và địa chỉ game");
+          return;
+        }
+
+        if (editId) {
+          const idx = state.vault.findIndex((v) => v.id === editId);
+          if (idx !== -1) {
+            state.vault[idx] = Object.assign({}, state.vault[idx], { label, url });
+            safeWriteJson(STORAGE_KEYS.vault, state.vault);
+            renderAddressVault();
+            syncAdminVaultSelect();
+            resetVaultForm();
+            showToast("Đã cập nhật địa chỉ trong danh mục");
+            return;
+          }
+        }
+
+        state.vault.unshift({ id: makeUid("vault"), label, url });
+        safeWriteJson(STORAGE_KEYS.vault, state.vault);
+        renderAddressVault();
+        syncAdminVaultSelect();
+        resetVaultForm();
+        showToast("Đã lưu địa chỉ game mới");
+      }
+
+      /* =====================================================================
+         MỤC QUẢN TRỊ (MẬT KHẨU, GÓI VUÔNG, GAME, JSON & HTML TĨNH)
+         ===================================================================== */
+      function getAdminPass() {
+        try {
+          return localStorage.getItem(STORAGE_KEYS.pass) || "1234";
+        } catch (err) {
+          return "1234";
+        }
+      }
+
+      function syncAdminModalUI() {
+        const btnLabel = $("#adminStatusBtnLabel");
+        if (btnLabel) {
+          btnLabel.textContent = state.adminUnlocked ? "Quản Trị (Đã mở)" : "Quản Trị (Khóa)";
+        }
+
+        const loginPanel = $("#adminLoginPanel");
+        const workspace = $("#adminWorkspace");
+        if (loginPanel && workspace) {
+          loginPanel.classList.toggle("hidden", state.adminUnlocked);
+          workspace.classList.toggle("hidden", !state.adminUnlocked);
+        }
+
+        if (state.adminUnlocked) {
+          applyTheme(state.theme, false);
+          applyFrameSettings(false);
+          syncPackSelects();
+          syncAdminVaultSelect();
+          renderAdminPackList();
+          renderAdminGamesList();
+          const jsonArea = $("#adminJsonArea");
+          if (jsonArea) jsonArea.value = JSON.stringify(state.games, null, 2);
+        }
+      }
+
+      function openAdminModal() {
+        syncAdminModalUI();
+        const modal = $("#adminModal");
+        if (!modal) return;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        if (!state.adminUnlocked) {
+          setTimeout(() => {
+            const inp = $("#adminPassInput");
+            if (inp) {
+              inp.value = "";
+              inp.focus();
+            }
+          }, 40);
+        }
+      }
+
+      function closeAdminModal() {
+        const modal = $("#adminModal");
+        if (!modal) return;
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      }
+
+      function syncPackSelects() {
+        const sel = $("#adminGamePack");
+        if (!sel) return;
+        const prev = sel.value;
+        sel.innerHTML = state.packs
+          .map((p) => `<option value="${escapeHtml(p)}">${escapeHtml(p)}</option>`)
+          .join("");
+        if (prev && state.packs.includes(prev)) {
+          sel.value = prev;
+        }
+      }
+
+      function syncAdminVaultSelect() {
+        const sel = $("#adminPickFromVaultSelect");
+        if (!sel) return;
+        sel.innerHTML = `<option value="">-- Chọn từ Kho Địa Chỉ --</option>` +
+          state.vault.map((v) => `<option value="${escapeHtml(v.url)}">${escapeHtml(v.label)}</option>`).join("");
+      }
+
+      function renderAdminPackList() {
+        const box = $("#adminPackList");
+        if (!box) return;
+        box.innerHTML = state.packs.map((pName, index) => {
+          const count = state.games.filter((g) => g.pack === pName).length;
+          return `
+            <div class="g-card-elev p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-1 min-w-0">
+                <span class="text-xs font-bold g-badge px-2 py-0.5 rounded-md shrink-0">${count} game</span>
+                <input type="text" data-pack-rename-input="${index}" value="${escapeHtml(pName)}" class="g-input py-1.5 px-2.5 text-xs sm:text-sm">
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-pack-rename-save="${index}" class="btn-soft rounded-lg px-2.5 py-1.5 text-xs font-bold cursor-pointer">
+                  Đổi tên
+                </button>
+                <button type="button" data-pack-delete="${index}" class="btn-soft rounded-lg px-2.5 py-1.5 text-xs font-bold cursor-pointer" style="color:var(--danger)">
+                  Xóa gói
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function resetAdminGameForm() {
+        $("#adminGameEditId").value = "";
+        $("#adminGameFormTitle").textContent = "🎮 Thêm Game Mới Vào Gói Vuông";
+        $("#adminGameForm").reset();
+        $("#adminGameCoverFile").value = "";
+        syncPackSelects();
+      }
+
+      function populateAdminGameEdit(game) {
+        if (!game) return;
+        $("#adminGameEditId").value = game.id;
+        $("#adminGameFormTitle").textContent = `✎ Sửa Game: ${game.title}`;
+        $("#adminGameTitle").value = game.title;
+        syncPackSelects();
+        $("#adminGamePack").value = game.pack || state.packs[0] || "";
+        $("#adminGameUrl").value = game.url;
+        $("#adminGameCover").value = game.cover || "";
+        $("#adminGameDesc").value = game.desc || "";
+        $("#adminGameTitle").focus();
+      }
+
+      function renderAdminGamesList() {
+        const box = $("#adminGamesManageList");
+        if (!box) return;
+        if (!state.games.length) {
+          box.innerHTML = `<div class="text-xs g-muted py-2">Chưa có game nào.</div>`;
+          return;
+        }
+        box.innerHTML = state.games.map((g) => `
+          <div class="g-card-elev p-2.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+            <div class="min-w-0">
+              <div class="text-xs sm:text-sm font-bold g-accent-text truncate">
+                ${escapeHtml(g.title)} <span class="text-[11px] font-normal g-muted">[${escapeHtml(g.pack)}]</span>
+              </div>
+              <div class="text-[11px] g-muted truncate">${escapeHtml(g.url)}</div>
+            </div>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button type="button" data-adm-edit-game="${escapeHtml(g.id)}" class="btn-soft rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer">
+                Sửa
+              </button>
+              <button type="button" data-adm-del-game="${escapeHtml(g.id)}" class="btn-soft rounded-lg px-2.5 py-1 text-xs font-bold cursor-pointer" style="color:var(--danger)">
+                Xóa
+              </button>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      function refreshAfterGameMutation() {
+        safeWriteJson(STORAGE_KEYS.games, state.games);
+        safeWriteJson(STORAGE_KEYS.packs, state.packs);
+        renderPacksAndGames();
+        renderAddressVault();
+        if (state.adminUnlocked) {
+          syncPackSelects();
+          renderAdminPackList();
+          renderAdminGamesList();
+          const area = $("#adminJsonArea");
+          if (area) area.value = JSON.stringify(state.games, null, 2);
+        }
+      }
+
+      function handleAdminCoverUpload(e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            try {
+              const maxSide = 640;
+              const ratio = Math.min(1, maxSide / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+              const cvs = document.createElement("canvas");
+              cvs.width = Math.max(1, Math.round((img.naturalWidth || 480) * ratio));
+              cvs.height = Math.max(1, Math.round((img.naturalHeight || 480) * ratio));
+              const ctx = cvs.getContext("2d");
+              ctx.drawImage(img, 0, 0, cvs.width, cvs.height);
+              $("#adminGameCover").value = cvs.toDataURL("image/jpeg", 0.82);
+              showToast("Đã nạp ảnh bìa vuông từ máy");
+            } catch (err) {
+              $("#adminGameCover").value = String(reader.result || "");
+              showToast("Đã chọn ảnh bìa");
+            }
+          };
+          img.onerror = () => {
+            $("#adminGameCover").value = String(reader.result || "");
+            showToast("Đã chọn ảnh bìa");
+          };
+          img.src = String(reader.result || "");
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function buildStaticHtmlSnapshot() {
+        const payload = JSON.stringify({
+          theme: state.theme,
+          frame: state.frame,
+          packs: state.packs,
+          games: state.games,
+          vault: state.vault
+        });
+        const rawDoc = "<!DOCTYPE html>\n" + document.documentElement.outerHTML;
+        return rawDoc.replace(
+          "/* __STATIC_SNAPSHOT_PLACEHOLDER__ */",
+          `window.__AHT_STATIC_SNAPSHOT__ = ${payload};`
+        );
+      }
+
+      /* =====================================================================
+         GẮN SỰ KIỆN TƯƠNG TÁC
+         ===================================================================== */
+      function bindEvents() {
+        $("#cycleGradientBtn").addEventListener("click", cycleTheme);
+        $("#cycleFrame169Btn").addEventListener("click", cycleFrameMode);
+
+        $("#maxWidthRange").addEventListener("input", (e) => {
+          state.frame.maxWidth = Number(e.target.value) || 1180;
+          applyFrameSettings(false);
+        });
+
+        $("#frameScaleRange").addEventListener("input", (e) => {
+          state.frame.scale = Number(e.target.value) || 1;
+          applyFrameSettings(false);
+        });
+
+        $("#closeEmbedBtn").addEventListener("click", closeEmbedFrame);
+
+        // Lọc gói vuông
+        $("#packFilterChips").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-filter-pack]");
+          if (!btn) return;
+          state.activePackFilter = btn.dataset.filterPack;
+          renderPacksAndGames();
+        });
+
+        // Mở game từ ô gói vuông
+        $("#packsRenderArea").addEventListener("click", (e) => {
+          const btn = e.target.closest("[data-launch-game]");
+          if (!btn) return;
+          const g = state.games.find((item) => item.id === btn.dataset.launchGame);
+          if (g) launchGame(g);
+        });
+
+        // Mục lưu địa chỉ game
+        $("#vaultForm").addEventListener("submit", handleVaultSubmit);
+        $("#vaultCancelEditBtn").addEventListener("click", resetVaultForm);
+
+        $("#vaultListArea").addEventListener("click", (e) => {
+          const openBtn = e.target.closest("[data-vault-open]");
+          if (openBtn) {
+            const v = state.vault.find((x) => x.id === openBtn.dataset.vaultOpen);
+            if (v) launchGame({ title: v.label, pack: "Kho Địa Chỉ", url: v.url });
+            return;
+          }
+
+          const copyBtn = e.target.closest("[data-vault-copy]");
+          if (copyBtn) {
+            const v = state.vault.find((x) => x.id === copyBtn.dataset.vaultCopy);
+            if (v) copyToClipboard(v.url, `Đã sao chép địa chỉ: ${v.url}`);
+            return;
+          }
+
+          const editBtn = e.target.closest("[data-vault-edit]");
+          if (editBtn) {
+            const v = state.vault.find((x) => x.id === editBtn.dataset.vaultEdit);
+            if (v) {
+              $("#vaultEditId").value = v.id;
+              $("#vaultLabelInput").value = v.label;
+              $("#vaultUrlInput").value = v.url;
+              $("#vaultSaveBtn").textContent = "💾 Cập nhật";
+              $("#vaultCancelEditBtn").classList.remove("hidden");
+              $("#vaultLabelInput").focus();
+            }
+            return;
+          }
+
+          const delBtn = e.target.closest("[data-vault-del]");
+          if (delBtn) {
+            const id = delBtn.dataset.vaultDel;
+            state.vault = state.vault.filter((x) => x.id !== id);
+            safeWriteJson(STORAGE_KEYS.vault, state.vault);
+            renderAddressVault();
+            syncAdminVaultSelect();
+            showToast("Đã xóa địa chỉ khỏi danh mục");
+            return;
+          }
+
+          const assignBtn = e.target.closest("[data-vault-assign]");
+          if (assignBtn) {
+            const vid = assignBtn.dataset.vaultAssign;
+            const v = state.vault.find((x) => x.id === vid);
+            const sel = $(`[data-vault-target-game="${vid}"]`);
+            const gid = sel ? sel.value : "";
+            const g = state.games.find((x) => x.id === gid);
+            if (v && g) {
+              g.url = v.url;
+              refreshAfterGameMutation();
+              showToast(`Đã gán địa chỉ "${v.url}" cho ${g.title}`);
+            }
+          }
+        });
+
+        // Mở / đóng modal quản trị
+        $("#openAdminBtn").addEventListener("click", openAdminModal);
+        $("#closeAdminModalBtn").addEventListener("click", closeAdminModal);
+        $("#adminModal").addEventListener("click", (e) => {
+          if (e.target === $("#adminModal")) closeAdminModal();
+        });
+
+        $("#unlockAdminBtn").addEventListener("click", () => {
+          const entered = ($("#adminPassInput").value || "").trim();
+          if (entered === getAdminPass()) {
+            state.adminUnlocked = true;
+            syncAdminModalUI();
+            showToast("Đã mở khóa mục Quản Trị");
+          } else {
+            showToast("Mật khẩu quản trị không đúng (mặc định: 1234)");
+          }
+        });
+
+        $("#lockAdminBtn").addEventListener("click", () => {
+          state.adminUnlocked = false;
+          resetAdminGameForm();
+          syncAdminModalUI();
+          showToast("Đã khóa mục Quản Trị");
+        });
+
+        $("#saveNewPassBtn").addEventListener("click", () => {
+          if (!state.adminUnlocked) return;
+          const np = ($("#newAdminPassInput").value || "").trim();
+          if (np.length < 4) {
+            showToast("Mật khẩu mới cần ít nhất 4 ký tự");
+            return;
+          }
+          try {
+            localStorage.setItem(STORAGE_KEYS.pass, np);
+          } catch (err) {
+            // Bỏ qua
+          }
+          $("#newAdminPassInput").value = "";
+          showToast("Đã cập nhật mật khẩu quản trị");
+        });
+
+        $("#adminGradientSwatches").addEventListener("click", (e) => {
+          if (!state.adminUnlocked) return;
+          const btn = e.target.closest("[data-theme]");
+          if (!btn) return;
+          applyTheme(btn.dataset.theme, true);
+        });
+
+        document.querySelectorAll(".frame-mode-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (!state.adminUnlocked) return;
+            state.frame.mode = btn.dataset.frameMode;
+            applyFrameSettings(true);
+          });
+        });
+
+        $("#adminEmbedToggleCheck").addEventListener("change", (e) => {
+          if (!state.adminUnlocked) return;
+          state.frame.embedIn169 = !!e.target.checked;
+          applyFrameSettings(false);
+          showToast(state.frame.embedIn169 ? "Bật lồng ghép game trong khung 16:9" : "Bật mở trực tiếp địa chỉ game");
+        });
+
+        // Tạo / đổi tên / xóa gói vuông
+        $("#addPackBtn").addEventListener("click", () => {
+          if (!state.adminUnlocked) return;
+          const name = ($("#newPackNameInput").value || "").trim();
+          if (!name) {
+            showToast("Vui lòng nhập tên gói vuông");
+            return;
+          }
+          if (state.packs.includes(name)) {
+            showToast("Tên gói vuông này đã tồn tại");
+            return;
+          }
+          state.packs.push(name);
+          $("#newPackNameInput").value = "";
+          refreshAfterGameMutation();
+          showToast(`Đã tạo gói vuông: ${name}`);
+        });
+
+        $("#adminPackList").addEventListener("click", (e) => {
+          if (!state.adminUnlocked) return;
+          const saveBtn = e.target.closest("[data-pack-rename-save]");
+          if (saveBtn) {
+            const idx = Number(saveBtn.dataset.packRenameSave);
+            const inp = $(`[data-pack-rename-input="${idx}"]`);
+            const nextName = inp ? inp.value.trim() : "";
+            const oldName = state.packs[idx];
+            if (!nextName || !oldName) return;
+            if (state.packs.some((p, i) => i !== idx && p === nextName)) {
+              showToast("Tên gói vuông bị trùng");
+              return;
+            }
+            state.packs[idx] = nextName;
+            state.games.forEach((g) => {
+              if (g.pack === oldName) g.pack = nextName;
+            });
+            if (state.activePackFilter === oldName) state.activePackFilter = nextName;
+            refreshAfterGameMutation();
+            showToast(`Đã đổi tên gói thành: ${nextName}`);
+            return;
+          }
+
+          const delBtn = e.target.closest("[data-pack-delete]");
+          if (delBtn) {
+            const idx = Number(delBtn.dataset.packDelete);
+            const targetName = state.packs[idx];
+            if (!targetName) return;
+            state.packs.splice(idx, 1);
+            const fallbackPack = state.packs[0] || "";
+            if (fallbackPack) {
+              state.games.forEach((g) => {
+                if (g.pack === targetName) g.pack = fallbackPack;
+              });
+            } else {
+              state.games = state.games.filter((g) => g.pack !== targetName);
+            }
+            if (state.activePackFilter === targetName) state.activePackFilter = "all";
+            refreshAfterGameMutation();
+            showToast(`Đã xóa gói vuông: ${targetName}`);
+          }
+        });
+
+        // Chọn nhanh địa chỉ từ Kho Địa Chỉ trong form game
+        $("#adminPickFromVaultSelect").addEventListener("change", (e) => {
+          if (e.target.value) {
+            $("#adminGameUrl").value = e.target.value;
+          }
+        });
+
+        $("#adminNewGameBtn").addEventListener("click", resetAdminGameForm);
+        $("#adminGameCoverFile").addEventListener("change", handleAdminCoverUpload);
+
+        $("#adminGameForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          if (!state.adminUnlocked) return;
+          const editId = $("#adminGameEditId").value.trim();
+          const title = $("#adminGameTitle").value.trim();
+          const pack = $("#adminGamePack").value.trim() || state.packs[0] || DEFAULT_PACKS[0];
+          const url = $("#adminGameUrl").value.trim();
+          const cover = $("#adminGameCover").value.trim();
+          const desc = $("#adminGameDesc").value.trim();
+
+          if (!title || !url) {
+            showToast("Vui lòng nhập Tên game và Địa chỉ / Link game");
+            return;
+          }
+
+          if (!state.packs.includes(pack)) state.packs.push(pack);
+
+          if (editId) {
+            const idx = state.games.findIndex((g) => g.id === editId);
+            if (idx !== -1) {
+              state.games[idx] = Object.assign({}, state.games[idx], { title, pack, url, cover, desc });
+              refreshAfterGameMutation();
+              resetAdminGameForm();
+              showToast(`Đã cập nhật game: ${title}`);
+              return;
+            }
+          }
+
+          state.games.push({ id: makeUid("game"), title, pack, url, cover, desc });
+          refreshAfterGameMutation();
+          resetAdminGameForm();
+          showToast(`Đã thêm game "${title}" vào ${pack}`);
+        });
+
+        $("#adminGamesManageList").addEventListener("click", (e) => {
+          if (!state.adminUnlocked) return;
+          const editBtn = e.target.closest("[data-adm-edit-game]");
+          if (editBtn) {
+            const g = state.games.find((x) => x.id === editBtn.dataset.admEditGame);
+            if (g) populateAdminGameEdit(g);
+            return;
+          }
+          const delBtn = e.target.closest("[data-adm-del-game]");
+          if (delBtn) {
+            const id = delBtn.dataset.admDelGame;
+            const g = state.games.find((x) => x.id === id);
+            state.games = state.games.filter((x) => x.id !== id);
+            if ($("#adminGameEditId").value === id) resetAdminGameForm();
+            refreshAfterGameMutation();
+            showToast(`Đã xóa game: ${g ? g.title : ""}`);
+          }
+        });
+
+        $("#restoreDefaultAllBtn").addEventListener("click", () => {
+          if (!state.adminUnlocked) return;
+          state.packs = DEFAULT_PACKS.slice();
+          state.games = DEFAULT_GAMES.map((g) => Object.assign({}, g));
+          state.vault = DEFAULT_VAULT.map((v) => Object.assign({}, v));
+          state.activePackFilter = "all";
+          resetAdminGameForm();
+          resetVaultForm();
+          refreshAfterGameMutation();
+          showToast("Đã khôi phục toàn bộ gói vuông, game và kho địa chỉ mẫu");
+        });
+
+        // Xuất / Nhập JSON & Sao chép mã HTML tĩnh
+        $("#exportJsonFileBtn").addEventListener("click", () => {
+          try {
+            const blob = new Blob([JSON.stringify(state.games, null, 2)], { type: "application/json;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "anh-hung-tram-games.json";
+            document.body.appendChild(a);
+            a.click();
+            a.remove();
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
+            showToast("Đã tải file anh-hung-tram-games.json");
+          } catch (err) {
+            showToast("Hãy bấm Sao chép JSON để lưu dữ liệu");
+          }
+        });
+
+        $("#importJsonTextBtn").addEventListener("click", () => {
+          if (!state.adminUnlocked) return;
+          const raw = ($("#adminJsonArea").value || "").trim();
+          try {
+            const parsed = JSON.parse(raw);
+            if (!Array.isArray(parsed)) {
+              showToast("JSON phải là một mảng danh sách game");
+              return;
+            }
+            const cleaned = parsed.map(normalizeGameItem).filter(Boolean);
+            if (!cleaned.length) {
+              showToast("Không có game hợp lệ trong JSON (cần có title và url)");
+              return;
+            }
+            state.games = cleaned;
+            cleaned.forEach((g) => {
+              if (g.pack && !state.packs.includes(g.pack)) state.packs.push(g.pack);
+            });
+            refreshAfterGameMutation();
+            showToast(`Đã nhập ${cleaned.length} game từ JSON`);
+          } catch (err) {
+            showToast("Chuỗi JSON không hợp lệ");
+          }
+        });
+
+        $("#copyJsonTextBtn").addEventListener("click", () => {
+          copyToClipboard(JSON.stringify(state.games, null, 2), "Đã sao chép danh sách game JSON");
+        });
+
+        $("#copyStaticHtmlBtn").addEventListener("click", () => {
+          copyToClipboard(buildStaticHtmlSnapshot(), "Đã sao chép mã HTML tĩnh cho GitHub Pages");
+        });
+      }
+
+      /* =====================================================================
+         KHỞI TẠO
+         ===================================================================== */
+      /* __STATIC_SNAPSHOT_PLACEHOLDER__ */
+      if (window.__AHT_STATIC_SNAPSHOT__ && typeof window.__AHT_STATIC_SNAPSHOT__ === "object") {
+        const snap = window.__AHT_STATIC_SNAPSHOT__;
+        if (snap.theme && THEMES[snap.theme]) state.theme = snap.theme;
+        if (snap.frame && typeof snap.frame === "object") state.frame = Object.assign({}, state.frame, snap.frame);
+        if (Array.isArray(snap.packs) && snap.packs.length) state.packs = snap.packs;
+        if (Array.isArray(snap.games)) state.games = snap.games.map(normalizeGameItem).filter(Boolean);
+        if (Array.isArray(snap.vault)) state.vault = snap.vault.map(normalizeVaultItem).filter(Boolean);
+      }
+
+      loadAllState();
+      applyTheme(state.theme, false);
+      applyFrameSettings(false);
+      bindEvents();
+      renderPacksAndGames();
+      renderAddressVault();
+      syncAdminModalUI();
+    })();
+  </script>
+</body>
+</html>
